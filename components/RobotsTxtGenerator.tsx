@@ -456,8 +456,9 @@ Once created, explain how I can import and render <RobotsTxtGenerator /> in my l
       ]);
       setImportText("");
       setActiveTab("edit");
-    } catch (e: any) {
-      setImportError(`Failed to parse content: ${e.message || "Unknown error"}`);
+    } catch (error: unknown) {
+      const message = error instanceof Error && error.message ? error.message : "Unknown error";
+      setImportError(`Failed to parse content: ${message}`);
     }
   };
 
@@ -804,7 +805,10 @@ Once created, explain how I can import and render <RobotsTxtGenerator /> in my l
                                 <select
                                   value={rule.type}
                                   onChange={(e) => {
-                                    updateRule(group.id, rule.id, { type: e.target.value as any });
+                                    const type = e.currentTarget.value;
+                                    if (type === "Allow" || type === "Disallow") {
+                                      updateRule(group.id, rule.id, { type });
+                                    }
                                   }}
                                   className="bg-zinc-950 border border-zinc-800 rounded-lg py-1.5 px-2.5 text-xs text-zinc-400 focus:outline-none focus:border-pink-500/50 font-mono cursor-pointer"
                                 >
