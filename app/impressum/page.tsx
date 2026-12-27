@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 export default function Impressum() {
   return (
@@ -19,12 +20,12 @@ export default function Impressum() {
             </svg>
             <span className="font-semibold text-white text-xs font-mono tracking-wider uppercase">seotools-ui / legal</span>
           </div>
-          <a
+          <Link
             href="/"
             className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 hover:text-zinc-200 transition-colors py-1 px-2.5 rounded border border-zinc-800"
           >
             ← Back to App
-          </a>
+          </Link>
         </div>
       </header>
 
